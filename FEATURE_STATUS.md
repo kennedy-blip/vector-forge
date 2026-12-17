@@ -17,7 +17,7 @@ This is a feature-by-feature implementation inventory, not a claim of desktop-ed
 | Persistence | Partial | Single IndexedDB database with five stores and basic document/node save. No explicit multi-version migration, robust operation history, backups, or browser IDB integration test. |
 | Themes, roles, preview | Partial | Local theme and role selectors and responsive live-app device frame. Some presentation choices are not comprehensive or persistent. |
 | Offline behavior | Partial | Same-origin versioned service worker shell cache, not a verified airplane-mode E2E test. |
-| Android shell | Implemented build scaffold | Capacitor Android project, Java 17 MainActivity, app ID, wrapper, web asset sync, debug APK CI build. No native file-IO plugin/SAF workflows and no production signing key. |
+| Android shell | Implemented build scaffold | Capacitor Android 6.2.4, Java 17 MainActivity, app ID, wrapper, web asset sync via CLI 8.7.1, debug APK CI build. No native file-IO plugin/SAF workflows and no production signing key. |
 | Release artifact | Honest debug release only | Tag pipeline verifies APK signature and `com.vectorforge.app`, writes a real SHA-256 manifest, and attaches a prerelease debug APK. This is not a production-signed release. |
 | Rust/Go engines and parity | Not implemented | No Rust geometry core, Go relay, shared parity vectors, or parity CI jobs. |
 | Booleans, CRDT sync, relay, backup encryption, fonts/outlines, components/tokens | Not implemented | These workflows are not shipped. |

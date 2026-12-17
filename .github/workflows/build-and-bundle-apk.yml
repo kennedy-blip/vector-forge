@@ -12,7 +12,7 @@ jobs:
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Reject authored TypeScript before any tool setup
         shell: sh
         run: |
@@ -21,7 +21,7 @@ jobs:
           if find . -path './.git' -prune -o \( -name '*.ts' -o -name '*.tsx' -o -name '*.mts' -o -name '*.cts' -o -name 'tsconfig.json' \) -print | grep .; then exit 1; fi
           if grep -R -n 'lang="ts"' --include='*.vue' --include='*.html' --exclude-dir=.git .; then exit 1; fi
           if grep -R -n "lang='ts'" --include='*.vue' --include='*.html' --exclude-dir=.git .; then exit 1; fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -35,7 +35,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Reject authored TypeScript before any tool setup
         shell: sh
         run: |
@@ -44,16 +44,16 @@ jobs:
           if find . -path './.git' -prune -o \( -name '*.ts' -o -name '*.tsx' -o -name '*.mts' -o -name '*.cts' -o -name 'tsconfig.json' \) -print | grep .; then exit 1; fi
           if grep -R -n 'lang="ts"' --include='*.vue' --include='*.html' --exclude-dir=.git .; then exit 1; fi
           if grep -R -n "lang='ts'" --include='*.vue' --include='*.html' --exclude-dir=.git .; then exit 1; fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4.0.4
         with:
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
@@ -87,7 +87,7 @@ jobs:
           sha256sum "$APK" > release/SHA256SUMS.txt
           HASH=$(cut -d ' ' -f 1 release/SHA256SUMS.txt)
           printf '{\n  "artifact": "vector-forge-%s-debug.apk",\n  "applicationId": "com.vectorforge.app",\n  "versionName": "1.0.0",\n  "versionCode": 1,\n  "buildType": "debug",\n  "signing": "Gradle debug keystore; not a production release signature",\n  "sha256": "%s"\n}\n' "$SAFE_REF" "$HASH" > release/apk-manifest.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: vector-forge-debug-apk-${{ github.ref_name }}
           path: release/*
@@ -95,7 +95,7 @@ jobs:
           retention-days: 90
       - name: Attach verified debug APK to tag release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: VECTOR-FORGE ${{ github.ref_name }} — debug APK
           prerelease: true

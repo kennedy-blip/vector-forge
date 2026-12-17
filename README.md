@@ -10,7 +10,7 @@ Offline-first vector studio prototype (v1.0.0), built with Vue 3.5, Vite and pla
 - `npm test`
 - `npm run build`
 
-Vite writes static output to `dist/`; `vercel.json` configures SPA fallback and baseline security headers. The restrictive CSP and headers should be reviewed if the app's actual hosting needs change. No TypeScript compiler or native toolchain is part of the web build. Android uses the generated Capacitor 8 project and Gradle wrapper (`npm run android:sync`, `npm run android:debug`); a local Android SDK and Java 17 are required for local APK builds.
+Vite writes static output to `dist/`; `vercel.json` configures SPA fallback and baseline security headers. The restrictive CSP and headers should be reviewed if the app's actual hosting needs change. No TypeScript compiler or native toolchain is part of the web build. Android uses the Capacitor 6.2.4 runtime/platform project, Java 17 and Gradle wrapper (Capacitor CLI 8.7.1 is used for build-time sync) (`npm run android:sync`, `npm run android:debug`); a local Android SDK and Java 17 are required for local APK builds.
 
 ## APK CI and releases
 
