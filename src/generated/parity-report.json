@@ -1,0 +1,6 @@
+{
+  "environment": "Node-only web build",
+  "javascript": {"status":"not run", "passed":0, "total":0},
+  "rust": {"status":"not run in this Node-only build environment", "passed":null},
+  "go": {"status":"not run in this Node-only build environment", "passed":null}
+}
