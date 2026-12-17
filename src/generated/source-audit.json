@@ -1,5 +1,4 @@
 {
-  "generatedAt": "2026-12-17T02:07:50.164Z",
   "method": "Authored executable source line count by extension; Vue SFCs classified as Vue. Excludes lockfiles and generated/dependency directories.",
   "typescript": {
     "files": 0,
@@ -14,7 +13,7 @@
     },
     "JavaScript": {
       "lines": 336,
-      "bytes": 31129,
+      "bytes": 31092,
       "percent": 67.47
     },
     "Vue": {
