@@ -63,7 +63,19 @@ jobs:
       - run: npm run build
       - run: npx cap sync android
       - name: Unit tests and build debug APK
-        run: cd android && ./gradlew --no-daemon testDebugUnitTest assembleDebug
+        shell: bash
+        run: |
+          set +e
+          cd android
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug --stacktrace > ../gradle-build.log 2>&1
+          RESULT=$?
+          cd ..
+          tail -n 80 gradle-build.log
+          if [ "$RESULT" -ne 0 ]; then
+            echo "::error title=Gradle build diagnostic::Gradle exited $RESULT; final 80 output lines follow"
+            while IFS= read -r line; do line=${line//'%'/'%25'}; line=${line//$'\r'/'%0D'}; echo "::error::$line"; done < <(tail -n 80 gradle-build.log)
+            exit "$RESULT"
+          fi
       - name: Verify APK and write real checksum manifest
         shell: bash
         run: |
