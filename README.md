@@ -1,6 +1,6 @@
 # VECTOR-FORGE
 
-Offline-first vector studio prototype (v1.0.0), built with Vue 3.5, Vite and plain JavaScript. Open the workspace and draw on its empty 1440 × 900 frame immediately. No account or application-data network service is used. Local designs are kept in one IndexedDB database with exactly five stores: `documents`, `nodes`, `assets`, `revisions`, and `vaultState`.
+Offline-first vector studio prototype (v1.0.0), built with Vue 3.5, Vite and plain JavaScript. Open the workspace and draw on its empty 1440 × 900 frame immediately. Local designs are kept in one IndexedDB database with exactly five stores: `documents`, `nodes`, `assets`, `revisions`, and `vaultState`. The production browser build loads the user-configured Home Beacon third-party client; local development and the native Android app do not. Home Beacon is an external service and its script may make network requests under its own behavior; VECTOR-FORGE design data remains locally stored and is not configured to sync to Supabase.
 
 ## Run
 
