@@ -90,7 +90,7 @@ jobs:
           printf '{\n  "artifact": "vector-forge-%s-debug.apk",\n  "applicationId": "com.vectorforge.app",\n  "versionName": "1.0.0",\n  "versionCode": 1,\n  "buildType": "debug",\n  "signing": "Gradle debug keystore; not a production release signature",\n  "sha256": "%s"\n}\n' "$SAFE_REF" "$HASH" > release/apk-manifest.json
       - uses: actions/upload-artifact@v7
         with:
-          name: vector-forge-debug-apk-${{ github.ref_name }}
+          name: vector-forge-debug-apk-${{ github.run_id }}
           path: release/*
           if-no-files-found: error
           retention-days: 90
