@@ -6,7 +6,7 @@
 - **Vite 6.4.6** — MIT License — https://github.com/vitejs/vite
 - **@vitejs/plugin-vue 5.2.4** — MIT License — https://github.com/vitejs/vite
 - **Capacitor Core 6.2.4 and Android 6.2.4** — MIT License — https://github.com/ionic-team/capacitor
-- **Capacitor CLI 8.7.1** — MIT License — https://github.com/ionic-team/capacitor. The newer CLI is used only for build-time `cap sync`; the bundled runtime/platform remain 6.2.4. This split keeps the CLI toolchain's transitive archive dependencies on patched releases; `npx cap sync android` was verified locally.
+- **Capacitor CLI 8.7.1** — MIT License — https://github.com/ionic-team/capacitor. The newer CLI is used only for build-time `cap sync`; the bundled runtime/platform remain 6.2.4. This split keeps the CLI toolchain's transitive archive dependencies on patched releases; `cap sync android` is followed by `scripts/patch-capacitor-java.mjs` to keep generated project compile targets at Java 17. The sync-and-patch step was verified locally.
 
 Exact npm dependency graph is recorded in `package-lock.json`. Packages are installed from npm and bundled locally by Vite; the app has no CDN runtime dependencies.
 

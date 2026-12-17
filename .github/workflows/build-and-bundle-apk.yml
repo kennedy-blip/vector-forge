@@ -62,6 +62,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx cap sync android
+      - run: node scripts/patch-capacitor-java.mjs
       - name: Unit tests and build debug APK
         shell: bash
         run: |
