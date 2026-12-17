@@ -72,8 +72,8 @@ jobs:
           cd ..
           tail -n 80 gradle-build.log
           if [ "$RESULT" -ne 0 ]; then
-            echo "::error title=Gradle build diagnostic::Gradle exited $RESULT; final 80 output lines follow"
-            while IFS= read -r line; do line=${line//'%'/'%25'}; line=${line//$'\r'/'%0D'}; echo "::error::$line"; done < <(tail -n 80 gradle-build.log)
+            echo "::error title=Gradle build diagnostic::Gradle exited $RESULT; filtered error summary follows"
+            while IFS= read -r line; do line=${line//'%'/'%25'}; line=${line//$'\r'/'%0D'}; echo "::error::$line"; done < <(grep -E '^(FAILURE:|\* What went wrong:|\* Exception is:|Execution failed for task|> (Could not|Failed|A problem occurred|Compilation failed)|Caused by:|.*(Exception|Error):)' gradle-build.log | head -n 20)
             exit "$RESULT"
           fi
       - name: Verify APK and write real checksum manifest
