@@ -1,0 +1,107 @@
+name: Web and Android verification
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  release:
+    types: [published, prereleased]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Reject authored TypeScript before any tool setup
+        shell: sh
+        run: |
+          set -eu
+          test ! -d node_modules || { echo 'Committed node_modules is forbidden'; exit 1; }
+          if find . -path './.git' -prune -o \( -name '*.ts' -o -name '*.tsx' -o -name '*.mts' -o -name '*.cts' -o -name 'tsconfig.json' \) -print | grep .; then exit 1; fi
+          if grep -R -n 'lang="ts"' --include='*.vue' --include='*.html' --exclude-dir=.git .; then exit 1; fi
+          if grep -R -n "lang='ts'" --include='*.vue' --include='*.html' --exclude-dir=.git .; then exit 1; fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: node scripts/check-no-typescript.mjs
+      - run: npm ci
+      - run: npm audit
+      - run: npm test
+      - run: npm run build
+  android-debug:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Reject authored TypeScript before any tool setup
+        shell: sh
+        run: |
+          set -eu
+          test ! -d node_modules || { echo 'Committed node_modules is forbidden'; exit 1; }
+          if find . -path './.git' -prune -o \( -name '*.ts' -o -name '*.tsx' -o -name '*.mts' -o -name '*.cts' -o -name 'tsconfig.json' \) -print | grep .; then exit 1; fi
+          if grep -R -n 'lang="ts"' --include='*.vue' --include='*.html' --exclude-dir=.git .; then exit 1; fi
+          if grep -R -n "lang='ts'" --include='*.vue' --include='*.html' --exclude-dir=.git .; then exit 1; fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: android-actions/setup-android@v4.0.4
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - run: node scripts/check-no-typescript.mjs
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - run: node scripts/patch-capacitor-java.mjs
+      - name: Unit tests and build debug APK
+        shell: bash
+        run: |
+          set +e
+          cd android
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug --stacktrace > ../gradle-build.log 2>&1
+          RESULT=$?
+          cd ..
+          tail -n 80 gradle-build.log
+          if [ "$RESULT" -ne 0 ]; then
+            echo "::error title=Gradle build diagnostic::Gradle exited $RESULT; filtered error summary follows"
+            while IFS= read -r line; do line=${line//'%'/'%25'}; line=${line//$'\r'/'%0D'}; echo "::error::$line"; done < <(grep -E '^(FAILURE:|\* What went wrong:|\* Exception is:|Execution failed for task|> (Could not|Failed|A problem occurred|Compilation failed)|Caused by:|.*(Exception|Error):|.*error:.*)' gradle-build.log | head -n 20)
+            exit "$RESULT"
+          fi
+      - name: Verify APK and write real checksum manifest
+        shell: bash
+        run: |
+          mkdir -p release
+          SAFE_REF=${GITHUB_REF_NAME//\//-}
+          APK="release/vector-forge-${SAFE_REF}-debug.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$APK"
+          scripts/verify-apk.sh "$APK"
+          sha256sum "$APK" > release/SHA256SUMS.txt
+          HASH=$(cut -d ' ' -f 1 release/SHA256SUMS.txt)
+          printf '{\n  "artifact": "vector-forge-%s-debug.apk",\n  "applicationId": "com.vectorforge.app",\n  "versionName": "1.0.0",\n  "versionCode": 1,\n  "buildType": "debug",\n  "signing": "Gradle debug keystore; not a production release signature",\n  "sha256": "%s"\n}\n' "$SAFE_REF" "$HASH" > release/apk-manifest.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vector-forge-debug-apk-${{ github.run_id }}
+          path: release/*
+          if-no-files-found: error
+          retention-days: 90
+      - name: Attach verified debug APK to tag release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3
+        with:
+          name: VECTOR-FORGE ${{ github.ref_name }} — debug APK
+          prerelease: true
+          generate_release_notes: true
+          files: |
+            release/*.apk
+            release/apk-manifest.json
+            release/SHA256SUMS.txt

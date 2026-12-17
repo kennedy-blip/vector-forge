@@ -1,0 +1,28 @@
+{
+  "name": "vector-forge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "android:sync": "npm run build && cap sync android && node scripts/patch-capacitor-java.mjs",
+    "android:debug": "npm run android:sync && cd android && ./gradlew --no-daemon assembleDebug",
+    "build": "node scripts/check-no-typescript.mjs && node scripts/audit-source.mjs && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/unit/*.test.js",
+    "audit": "node scripts/audit-source.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@vitejs/plugin-vue": "5.2.4",
+    "vite": "6.4.6",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1"
+  }
+}

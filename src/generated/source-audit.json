@@ -1,0 +1,30 @@
+{
+  "method": "Authored executable source line count by extension; Vue SFCs classified as Vue. Excludes lockfiles and generated/dependency directories.",
+  "typescript": {
+    "files": 0,
+    "percent": 0
+  },
+  "totalLines": 512,
+  "languages": {
+    "Java": {
+      "lines": 40,
+      "bytes": 1117,
+      "percent": 7.81
+    },
+    "JavaScript": {
+      "lines": 350,
+      "bytes": 31703,
+      "percent": 68.36
+    },
+    "Vue": {
+      "lines": 118,
+      "bytes": 31222,
+      "percent": 23.05
+    },
+    "CSS": {
+      "lines": 4,
+      "bytes": 14939,
+      "percent": 0.78
+    }
+  }
+}
