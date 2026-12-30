@@ -4,27 +4,27 @@
     "files": 0,
     "percent": 0
   },
-  "totalLines": 529,
+  "totalLines": 577,
   "languages": {
     "Java": {
       "lines": 40,
       "bytes": 1117,
-      "percent": 7.56
+      "percent": 6.93
     },
     "JavaScript": {
-      "lines": 367,
-      "bytes": 32379,
-      "percent": 69.38
+      "lines": 413,
+      "bytes": 34295,
+      "percent": 71.58
     },
     "Vue": {
-      "lines": 118,
-      "bytes": 31222,
-      "percent": 22.31
+      "lines": 120,
+      "bytes": 31805,
+      "percent": 20.8
     },
     "CSS": {
       "lines": 4,
       "bytes": 14939,
-      "percent": 0.76
+      "percent": 0.69
     }
   }
 }
